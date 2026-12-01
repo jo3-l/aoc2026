@@ -6,8 +6,8 @@ namespace Day1
 def parseInput (input : String) : Option (List Int) :=
   input.lines.toList.mapM (·.toInt?)
 
-def sortByReverse [Ord β] (key : α -> β) (xs : List α) : List α :=
-  xs.mergeSort fun a b => (compareOn key a b).isGE
+def sortByReverse [LE β] [DecidableLE β] (key : α -> β) (xs : List α) : List α :=
+  xs.mergeSort fun a b => key a >= key b
 
 def solve (ids: List Int) : Int × Int := Id.run do
   let mut freq : HashMap Int Int := {}
