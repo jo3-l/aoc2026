@@ -1,5 +1,5 @@
 import Std
-open Std (HashMap Iter)
+open Std (HashMap)
 
 namespace Day1
 
