@@ -6,7 +6,7 @@ namespace Aoc2026.Day2
 
 inductive Color where
   | red | orange | yellow | green | blue | violet
-  deriving DecidableEq, Hashable, Inhabited
+  deriving DecidableEq, Hashable
 
 def Color.all : List Color := [.red, .orange, .yellow, .green, .blue, .violet]
 def Color.card : Nat := Color.all.length
@@ -17,12 +17,8 @@ def Color.distance (c : Color) (c' : Color) : Int :=
   if d <= 0 then d + Color.card else d
 
 def parseColor? (c : Char) : Option Color := match c with
-  | 'r' => some .red
-  | 'o' => some .orange
-  | 'y' => some .yellow
-  | 'g' => some .green
-  | 'b' => some .blue
-  | 'v' => some .violet
+  | 'r' => some .red   | 'o' => some .orange | 'y' => some .yellow
+  | 'g' => some .green | 'b' => some .blue   | 'v' => some .violet
   | _ => none
 
 def parseInput (prog : String) : Option (List Color) :=
@@ -40,11 +36,11 @@ where
       match counts.keys.maxOn? start.distance with
         | none => []
         | some c =>
-          let updated := counts.alter c fun
+          let counts' := counts.alter c fun
             | some 1 => none
             | some n => some (n - 1)
             | _ => unreachable!
-          go c updated
+          go c counts'
 
 def solve (prog : List Color) (start : Color := .red) : Int × Int :=
   let part1 := travel start prog
