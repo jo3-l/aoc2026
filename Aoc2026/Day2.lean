@@ -46,11 +46,9 @@ where
             | _ => unreachable!
           go c updated
 
-def solve (prog : List Color) : Int × Int :=
-  let startColor := Color.red
-
-  let part1 := travel startColor prog
-  let part2 := rearrange startColor prog |> travel startColor
+def solve (prog : List Color) (start : Color := .red) : Int × Int :=
+  let part1 := travel start prog
+  let part2 := rearrange start prog |> travel start
   (part1, part2)
 
 end Aoc2026.Day2
