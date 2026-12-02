@@ -10,8 +10,10 @@ def sortByReverse [LE β] [DecidableLE β] (key : α -> β) (xs : List α) : Lis
   xs.mergeSort fun a b => key a >= key b
 
 def frequencyTable [BEq α] [Hashable α] (xs : List α) : HashMap α Nat :=
-  xs.foldl (fun counts x => counts.alter x fun
+  xs.foldl incrementCount {}
+where
+  incrementCount table k := table.alter k fun
     | some n => some (n + 1)
-    | none => some 1) {}
+    | none => some 1
 
 end Aoc2026
