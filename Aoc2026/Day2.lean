@@ -1,7 +1,8 @@
+import Aoc2026.Util.List
 import Std
 open Std (HashMap)
 
-namespace Day2
+namespace Aoc2026.Day2
 
 inductive Color where
   | red | orange | yellow | green | blue | violet
@@ -32,7 +33,7 @@ def travel (start : Color) (prog : List Color) : Int := match prog with
   | target :: rest => start.distance target + travel target rest
 
 partial def rearrange (start : Color) (prog : List Color) : List Color :=
-  go start (count prog {})
+  go start (frequencyTable prog)
 where
   go start counts :=
     if counts.isEmpty then [] else
@@ -45,14 +46,6 @@ where
             | _ => unreachable!
           go c updated
 
-  count prog (counts : HashMap Color Int) := match prog with
-    | [] => counts
-    | c :: rest =>
-      let updated := counts.alter c fun
-        | some n => some (n + 1)
-        | none => some 1
-      count rest updated
-
 def solve (prog : List Color) : Int × Int :=
   let startColor := Color.red
 
@@ -60,4 +53,4 @@ def solve (prog : List Color) : Int × Int :=
   let part2 := rearrange startColor prog |> travel startColor
   (part1, part2)
 
-end Day2
+end Aoc2026.Day2

@@ -1,13 +1,11 @@
+import Aoc2026.Util.List
 import Std
 open Std (HashMap)
 
-namespace Day1
+namespace Aoc2026.Day1
 
 def parseInput (input : String) : Option (List Int) :=
   input.lines.toList.mapM (·.toInt?)
-
-def sortByReverse [LE β] [DecidableLE β] (key : α -> β) (xs : List α) : List α :=
-  xs.mergeSort fun a b => key a >= key b
 
 def solve (ids: List Int) : Int × Int := Id.run do
   let mut freq : HashMap Int Int := {}
@@ -21,4 +19,4 @@ def solve (ids: List Int) : Int × Int := Id.run do
   let part2 := mostCommon.drop (mostCommon.length - 3) |> List.prod
   (part1, part2)
 
-end Day1
+end Aoc2026.Day1
