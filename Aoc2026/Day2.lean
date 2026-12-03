@@ -6,7 +6,7 @@ namespace Aoc2026.Day2
 
 inductive Color where
   | red | orange | yellow | green | blue | violet
-  deriving DecidableEq, Hashable
+deriving DecidableEq, Hashable
 
 def Color.all : List Color := [.red, .orange, .yellow, .green, .blue, .violet]
 def Color.card : Nat := Color.all.length
@@ -40,7 +40,7 @@ where
             | some 1 => none
             | some n => some (n - 1)
             | _ => unreachable!
-          go c counts'
+          c :: go c counts'
 
 def solve (prog : List Color) (start : Color := .red) : Int × Int :=
   let part1 := travel start prog
